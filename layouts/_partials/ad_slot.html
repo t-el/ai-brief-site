@@ -1,0 +1,17 @@
+{{- /* AdSense slot. Renders only when params.adsense.client is set.
+  Usage: partial "ad_slot.html" (dict "pos" "header|middle|end" "page" .) */ -}}
+{{- $a := site.Params.adsense | default dict -}}
+{{- $client := trim ($a.client | default "") " " -}}
+{{- $page := .page -}}
+{{- $hide := false -}}
+{{- if $page }}{{ $hide = $page.Params.disableAds | default false }}{{ end -}}
+{{- if and $client (not $hide) }}
+{{- $pos := .pos -}}
+{{- $slot := index $a (printf "slot%s%s" (upper (substr $pos 0 1)) (substr $pos 1)) | default "" -}}
+<div class="mz-ad ad-slot ad-{{ $pos }}" aria-label="Advertisement">
+  <span class="mz-label">Advertisement</span>
+  <ins class="adsbygoogle" style="display:block; text-align:center;" data-ad-client="{{ $client }}"{{ with $slot }} data-ad-slot="{{ . }}"{{ end }}
+    {{- if eq $pos "middle" }} data-ad-layout="in-article" data-ad-format="fluid"{{ else }} data-ad-format="auto" data-full-width-responsive="true"{{ end }}></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+{{- end }}

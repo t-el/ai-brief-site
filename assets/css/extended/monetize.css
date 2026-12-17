@@ -9,3 +9,11 @@
 .mz-small{font-size:.8rem;margin:.5rem 0 0}
 .mz-affiliates ul{margin:0;padding-left:1.1rem}
 .mz-ad{min-height:1px}
+.mz-newsletter{margin:1.5rem 0}
+.mz-nl-text{margin:0 0 .75rem}
+.mz-nl-footer{max-width:720px;margin:2rem auto 0;padding:1rem 1.25rem;text-align:center}
+.mz-nl-cta{margin:.25rem 0 0}
+.mz-btn{display:inline-block;padding:.55rem 1.1rem;border-radius:6px;background:var(--primary);color:var(--theme)!important;font-weight:600;text-decoration:none}
+.ad-slot{margin:1.25rem auto;max-width:100%;text-align:center}
+.ad-slot .mz-label{display:block}
+.footer-links{display:inline}

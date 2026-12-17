@@ -24,7 +24,7 @@ copyright = "© AI Brief Daily"
   minifyOutput = true
 
 [outputs]
-  home = ["HTML", "RSS", "JSON"]
+  home = ["HTML", "RSS", "JSON", "ADSTXT"]
   section = ["HTML", "RSS"]
   taxonomy = ["HTML", "RSS"]
   term = ["HTML", "RSS"]
@@ -36,6 +36,13 @@ copyright = "© AI Brief Daily"
 [permalinks]
   [permalinks.page]
     reports = "/reports/:year/:month/:day/"
+
+[outputFormats]
+  [outputFormats.ADSTXT]
+    mediaType = "text/plain"
+    baseName = "ads"
+    isPlainText = true
+    notAlternative = true
 
 [sitemap]
   changeFreq = "daily"
@@ -58,7 +65,10 @@ copyright = "© AI Brief Daily"
   env = "production"          # enables OpenGraph / Twitter cards / schema.org in PaperMod
   description = "Deep, sourced daily reports on what actually happened in AI — and why it matters."
   keywords = ["AI news", "artificial intelligence", "LLM", "daily AI brief", "AI deep dive"]
+  homeTitle = "AI Brief Daily — Daily AI News, Explained in Depth"   # SEO homepage <title>
   author = "AI Brief Daily"
+  [params.label]
+    text = "AI Brief Daily"
   # Default share image for non-report pages is assets/images/cover-base.png (see README, Cover images).
   # Reports get a generated cover automatically; override with cover.image in front matter.
   DateFormat = "January 2, 2006"
@@ -97,6 +107,27 @@ copyright = "© AI Brief Daily"
     sponsorURL = ""
     # affiliates = []   # add [[params.monetization.affiliates]] entries when you have real links
 
+  # ── Newsletter (Beehiiv) ──────────────────────────────────────
+  # embedURL: your Beehiiv embed / subscribe form URL (the form posts the email there).
+  #           TODO: fill in, e.g. "https://embeds.beehiiv.com/xxxxxxxx" or your publication's subscribe URL.
+  # url:      fallback subscribe page link, used when embedURL is empty.
+  #           TODO: fill in, e.g. "https://yourbrief.beehiiv.com/subscribe".
+  # Both empty: the signup box shows a "Subscribe free" button linking to the Contact page.
+  [params.newsletter]
+    embedURL = ""
+    url = ""
+
+  # ── Google AdSense ────────────────────────────────────────────
+  # client: your AdSense publisher ID, e.g. "ca-pub-1234567890123456".
+  #         TODO: fill in after AdSense approval. Empty = no ads and no AdSense script;
+  #         /ads.txt then contains only a commented placeholder.
+  # Optional ad unit IDs (numeric). Leave empty to use auto-format units.
+  [params.adsense]
+    client = ""
+    slotHeader = ""
+    slotMiddle = ""
+    slotEnd = ""
+
 [menu]
   [[menu.main]]
     identifier = "reports"
@@ -128,3 +159,13 @@ copyright = "© AI Brief Daily"
     name = "About"
     url = "/about/"
     weight = 50
+  [[menu.main]]
+    identifier = "contact"
+    name = "Contact"
+    url = "/contact/"
+    weight = 60
+  [[menu.main]]
+    identifier = "privacy"
+    name = "Privacy"
+    url = "/privacy/"
+    weight = 70

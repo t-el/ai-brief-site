@@ -43,3 +43,7 @@
 </aside>
 {{- end }}
 {{- end }}
+{{- if eq .Section "reports" }}
+{{- partial "ad_slot.html" (dict "pos" "end" "page" .) }}
+{{- partial "newsletter.html" (dict "where" "post") }}
+{{- end }}

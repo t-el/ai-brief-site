@@ -1,0 +1,8 @@
+{{- $client := trim ((site.Params.adsense | default dict).client | default "") " " | default ((site.Params.monetization | default dict).adsenseClient | default "") -}}
+{{- if $client -}}
+google.com, {{ replace $client "ca-" "" }}, DIRECT, f08c47fec0942fa0
+{{ else -}}
+# Google AdSense ads.txt placeholder.
+# Set params.adsense.client = "ca-pub-XXXXXXXXXXXXXXXX" in hugo.toml and this file will contain:
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+{{ end -}}

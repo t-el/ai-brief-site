@@ -1,0 +1,21 @@
+{{- /* Newsletter signup box. Usage: partial "newsletter.html" (dict "where" "home|post|footer")
+  - params.newsletter.embedURL set  -> email form posting to it (Beehiiv embed/subscribe URL)
+  - embedURL empty, newsletter.url set -> button linking to the subscribe page
+  - both empty -> button linking to the Contact page (nothing breaks) */ -}}
+{{- $n := site.Params.newsletter | default dict -}}
+{{- $embed := trim ($n.embedURL | default "") " " -}}
+{{- $url := trim ($n.url | default "") " " -}}
+{{- $where := .where | default "post" -}}
+{{- $href := $url | default ("contact/" | relLangURL) -}}
+<section class="mz-box mz-newsletter mz-nl-{{ $where }}" aria-label="Newsletter signup">
+  <h3>{{ $n.title | default "Get the AI Brief by email" }}</h3>
+  <p class="mz-muted mz-nl-text">{{ $n.text | default "The day's most important AI news, explained in depth with sources. Free, every morning." }}</p>
+  {{- if $embed }}
+  <form action="{{ $embed }}" method="post" target="_blank" class="mz-form">
+    <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address" autocomplete="email">
+    <button type="submit">Subscribe</button>
+  </form>
+  {{- else }}
+  <p class="mz-nl-cta"><a class="mz-btn" href="{{ $href }}"{{ if $url }} target="_blank" rel="noopener"{{ end }}>Subscribe free</a></p>
+  {{- end }}
+</section>
